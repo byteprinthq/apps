@@ -48,6 +48,7 @@ return [
         'too_many_changes' => '需要比较的现有文件过多，请在更空的服务器上获取代码。',
         'folder_in_way' => '需要放置文件的位置是一个文件夹：:path。请先重命名。',
         'no_repository' => '请先连接仓库。',
+        'no_hook' => '请先开启通过 Webhook 更新。',
         'plan_private' => '本服务器套餐不包含私有仓库。',
         'plan_auto' => '本服务器套餐不包含自动部署。',
         'plan_packages' => '本服务器套餐不包含更改软件包。',

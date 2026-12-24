@@ -48,6 +48,7 @@ return [
         'too_many_changes' => 'Trop de fichiers existants à comparer. Amenez le code sur un serveur plus vide.',
         'folder_in_way' => 'Un dossier occupe la place d\'un fichier : :path. Renommez-le d\'abord.',
         'no_repository' => 'Reliez d\'abord un dépôt.',
+        'no_hook' => 'Activez d\'abord les mises à jour par webhook.',
         'plan_private' => 'Les dépôts privés ne font pas partie de l\'offre de ce serveur.',
         'plan_auto' => 'Les déploiements automatiques ne font pas partie de l\'offre.',
         'plan_packages' => 'La modification des paquets ne fait pas partie de l\'offre.',

@@ -48,6 +48,7 @@ return [
         'too_many_changes' => 'Zu viele vorhandene Dateien müssten verglichen werden. Hol den Code auf einen leereren Server.',
         'folder_in_way' => 'Ein Ordner steht, wo eine Datei hin soll: :path. Benenne ihn zuerst um.',
         'no_repository' => 'Verbinde zuerst ein Repository.',
+        'no_hook' => 'Schalte zuerst die Updates per Webhook ein.',
         'plan_private' => 'Private Repositorys gehören nicht zum Plan dieses Servers.',
         'plan_auto' => 'Automatische Deployments gehören nicht zum Plan dieses Servers.',
         'plan_packages' => 'Pakete ändern gehört nicht zum Plan dieses Servers.',

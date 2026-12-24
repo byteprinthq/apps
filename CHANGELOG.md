@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Asking for the webhook while automatic updates are off says to turn on updates by webhook, not to connect a repository
+
 ## 1.0.0
 
 First version.

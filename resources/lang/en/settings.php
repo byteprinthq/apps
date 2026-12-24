@@ -48,6 +48,7 @@ return [
         'too_many_changes' => 'Too many existing files would have to be compared. Bring the code onto an emptier server.',
         'folder_in_way' => 'A folder stands where a file has to go: :path. Rename it first.',
         'no_repository' => 'Connect a repository first.',
+        'no_hook' => 'Turn on updates by webhook first.',
         'plan_private' => 'Private repositories are not part of this server\'s plan.',
         'plan_auto' => 'Automatic deploys are not part of this server\'s plan.',
         'plan_packages' => 'Changing packages is not part of this server\'s plan.',

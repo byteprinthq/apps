@@ -133,7 +133,7 @@ final class CodeController
         Rights::need($request->user(), $server, 'code');
         $app = App::of($server);
         if ($app->auto !== 'hook') {
-            throw new Refused('no_repository');
+            throw new Refused($app->address ? 'no_hook' : 'no_repository');
         }
         if ($request->boolean('new') || $app->hook === null) {
             $app->newHook();

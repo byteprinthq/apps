@@ -48,6 +48,7 @@ return [
         'too_many_changes' => 'Habría que comparar demasiados archivos. Trae el código a un servidor más vacío.',
         'folder_in_way' => 'Hay una carpeta donde debe ir un archivo: :path. Renómbrala primero.',
         'no_repository' => 'Conecta primero un repositorio.',
+        'no_hook' => 'Activa primero las actualizaciones por webhook.',
         'plan_private' => 'Los repositorios privados no forman parte del plan.',
         'plan_auto' => 'Los despliegues automáticos no forman parte del plan.',
         'plan_packages' => 'Cambiar paquetes no forma parte del plan.',
