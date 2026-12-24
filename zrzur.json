@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "kinds": [
+    { "id": "deploy_done", "group": "servers", "for": ["person", "event"], "on": false, "mail": false },
+    { "id": "deploy_failed", "group": "servers", "for": ["person", "event"], "on": true, "mail": false },
+    { "id": "crashing", "group": "servers", "for": ["person", "event"], "on": true, "mail": false }
+  ]
+}

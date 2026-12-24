@@ -1,0 +1,7 @@
+{
+  "name": "zrzur-bot",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "@zrzur/sdk": "^2.5.0" }
+}
