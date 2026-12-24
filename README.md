@@ -3,6 +3,8 @@
 For everybody who runs a bot, a website or another program on a panel made for games: one page, "App", with the code, the settings, the packages
 and the reason when it stops.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![A running bot: its language, start file, last deploy and the code from Git](art/page.webp)
 
 ## What you get
@@ -142,11 +144,14 @@ The extension has to be installed on that test panel (`byteprint-live1`, `bytepr
 its own, makes its servers, asks every route as guest, stranger, subuser and administrator, runs real deploys through Wings and takes everything away again.
 Parts: units rights deploy hook private env packages python starters large many zrzur ssrf. A part may wait for a busy computer; run them in groups that stay under 20 minutes.
 
-By Zrzur.
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
