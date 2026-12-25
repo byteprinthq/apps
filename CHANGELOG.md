@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- The folders of Terraria, Palworld and Templates never go into a package
+- Every page of the panel starts faster: the addresses of Apps are only read when somebody asks for them
+- The README says which tables stay when it is removed, and how to delete them
+
 ## 1.0.1
 
 - Asking for the webhook while automatic updates are off says to turn on updates by webhook, not to connect a repository

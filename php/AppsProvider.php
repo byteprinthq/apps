@@ -28,10 +28,15 @@ final class AppsProvider extends ExtensionProvider
         }
         $this->registerPermissions((string) trans('ext-apps::settings.rights'), $rights);
         $this->registerSettings(new ExtensionSettingsDefinition($this->settings(), Rules::form()));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), fn (User $user, Server $server): array => ['show' => Project::fits($server)]);
-        $this->registerWebRoutes($this->extensionPath('routes', 'web.php'));
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerWebRoutes($this->extensionPath('routes', 'web.php'));
+        }
         $this->registerSchedule(function (Schedule $schedule): void {
             $schedule->call(Tick::run(...))->everyMinute()->name('apps:tick')->when(Tick::waits(...))->withoutOverlapping(5);
             $schedule->call(Tick::tidy(...))->dailyAt('04:20')->name('apps:tidy');

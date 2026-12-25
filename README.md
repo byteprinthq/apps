@@ -135,6 +135,7 @@ The install itself runs in the server's container and reaches the package regist
     byp remove apps
 
 No file of a server is touched. A running install is the only thing that changes a start line, and it puts it back itself; remove the extension when no install runs.
+What it kept about each server and the list of its runs stay in the panel's database, as with every extension of the panel. `DROP TABLE appsx_jobs, appsx_apps;` and `DELETE FROM migrations WHERE migration LIKE '%_create_appsx_tables';` remove them.
 
 ## Build and test
 
