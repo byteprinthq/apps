@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { Overview } from './api';
 import { useSend } from './api';
 import { useWords } from './words';
+import { mark } from './mark';
 
 export function Packages({ data }: { data: Overview }) {
     const { t } = useWords();
@@ -83,7 +84,7 @@ export function Packages({ data }: { data: Overview }) {
                 {!list.length && <li>{t('no_packages')}</li>}
             </ul>
             <Dialog.Confirm open={!!gone} onClose={() => setGone(null)} title={t('remove')} confirm={t('remove')} pending={change.isPending} onConfirmed={() => gone && change.mutate({ action: 'remove', name: gone })}>
-                <span className='appsx-ask'>{t('remove_package', { name: gone ?? '' })}</span>
+                <span ref={mark} className='appsx-ask'>{t('remove_package', { name: gone ?? '' })}</span>
             </Dialog.Confirm>
         </Card>
     );

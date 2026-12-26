@@ -4,6 +4,7 @@ import type { Overview, Plan } from './api';
 import { useSend } from './api';
 import { when } from './Status';
 import { useWords } from './words';
+import { mark } from './mark';
 
 export function Field({ label, help, children }: { label: string; help?: ReactNode; children: (id: string) => ReactNode }) {
     const id = useId();
@@ -185,7 +186,7 @@ export function Code({ data }: { data: Overview }) {
 
             <Dialog open={!!preview} onClose={() => setPreview(null)} title={t('preview')}>
                 {preview && (
-                    <div className='appsx-preview' dir={locale.startsWith('ar') ? 'rtl' : undefined}>
+                    <div ref={mark} className='appsx-preview' dir={locale.startsWith('ar') ? 'rtl' : undefined}>
                         <p>
                             <bdi className='appsx-mono'>{preview.commit.slice(0, 7)}</bdi> <bdi>{preview.message}</bdi>
                         </p>
@@ -239,7 +240,7 @@ export function Code({ data }: { data: Overview }) {
                 )}
             </Dialog>
             <Dialog.Confirm open={forget} onClose={() => setForget(false)} title={t('disconnect')} confirm={t('disconnect')} pending={remove.isPending} onConfirmed={() => remove.mutate()}>
-                <span className='appsx-ask'>{t('disconnect_about')}</span>
+                <span ref={mark} className='appsx-ask'>{t('disconnect_about')}</span>
             </Dialog.Confirm>
         </div>
     );

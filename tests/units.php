@@ -75,7 +75,7 @@ $is('public', [false, false, false, false, false, false, false, true], array_map
 $is('pack refuses other', true, $refuses(fn () => Pack::read('not a pack')));
 $is('never brought', [true, true, true, true, false], array_map(Pack::ours(...), ['.env', 'a/.env', '.git/config', 'node_modules/x', '.env.example']));
 $is('why an install failed', 'npm error 404 Not Found - GET https://registry.npmjs.org/nope - Not found', Apps\Health::reason(['npm error code E404', 'npm error 404 Not Found - GET https://registry.npmjs.org/nope - Not found', 'npm error A complete log of this run can be found in: /x.log']));
-$theirs = ['.trash', '.backups-plus', '.network', '.rusttools', '.worlds', '.games', '.market', '.versions', '.saves', '.arktools', '.cfxtools', '.zomboidtools', '.Saves'];
+$theirs = ['.trash', '.files-uploads', '.backups-plus', '.network', '.rusttools', '.worlds', '.games', '.market', '.versions', '.saves', '.arktools', '.cfxtools', '.zomboidtools', '.Saves'];
 $is('other extensions\' folders stay', [], array_values(array_filter($theirs, fn (string $folder): bool => ! Pack::ours("$folder/a.txt"))));
 $patch = new ReflectionMethod(Pack::class, 'patch');
 $is('delta', 'hello world!', $patch->invoke(null, 'hello there', "\x0b\x0c\x90\x06\x06world!"));

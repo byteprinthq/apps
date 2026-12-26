@@ -38,8 +38,11 @@ final class AppsProvider extends ExtensionProvider
             $this->registerWebRoutes($this->extensionPath('routes', 'web.php'));
         }
         $this->registerSchedule(function (Schedule $schedule): void {
-            $schedule->call(Tick::run(...))->everyMinute()->name('apps:tick')->when(Tick::waits(...))->withoutOverlapping(5);
-            $schedule->call(Tick::tidy(...))->dailyAt('04:20')->name('apps:tidy');
+            // It asks nodes and repositories: the planner only asks our tables and hands the work to the queue.
+            $schedule->call(static function (): void {
+                Look::dispatch();
+            })->everyMinute()->name('apps:tick')->when(Tick::waits(...))->withoutOverlapping(5);
+            $schedule->call(Tick::tidy(...))->dailyAt('04:20')->when(Tick::holds(...))->name('apps:tidy');
         });
     }
 }

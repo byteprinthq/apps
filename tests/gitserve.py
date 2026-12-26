@@ -22,4 +22,4 @@ class H(BaseHTTPRequestHandler):
         for l in lines:
             if l and not l.startswith('Status:'): k, _, v = l.partition(':'); self.send_header(k, v.strip())
         self.end_headers(); self.wfile.write(data)
-ThreadingHTTPServer(('127.0.0.1', int(sys.argv[2])), H).serve_forever()
+ThreadingHTTPServer((sys.argv[3] if len(sys.argv) > 3 else '127.0.0.1', int(sys.argv[2])), H).serve_forever()

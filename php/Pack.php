@@ -173,7 +173,7 @@ final class Pack
     }
 
     /** What the panel's extensions keep in a server (the list of importer/php/Closed.php), our own copies and installed packages. */
-    private const array CLOSED = ['node_modules', '.local', '.appsx', '.trash', '.backups-plus', '.network', '.rusttools', '.worlds', '.games', '.market', '.versions', '.saves', '.arktools', '.cfxtools', '.zomboidtools', '.terraria', '.palworld', '.templates'];
+    private const array CLOSED = ['node_modules', '.local', '.appsx', '.trash', '.files-uploads', '.backups-plus', '.network', '.rusttools', '.worlds', '.games', '.market', '.versions', '.saves', '.arktools', '.cfxtools', '.zomboidtools', '.terraria', '.palworld', '.factorio', '.templates'];
 
     /** Names that never come from a repository: the person's secrets, installed packages, and folders of the panel's extensions. */
     public static function ours(string $path): bool

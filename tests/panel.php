@@ -148,6 +148,8 @@ if (in_array('rights', $parts, true)) {
     // With Plans on the panel the page can be closed for games, and then the question is refused altogether.
     $told = $ask($admin, $survival, 'GET', '/here');
     $is('here: a game is none', true, $told === 200 && $json('show') === false || $told === 403);
+    // The questions above started a job of their own. The next part begins when the queue has ended it: one job at a time.
+    $wait($node);
 }
 
 if (in_array('deploy', $parts, true)) {
@@ -554,6 +556,26 @@ if (in_array('gone', $parts, true)) {
     Apps\Tick::tidy();
     $is('nothing of a deleted server', [0, 0], [DB::table('appsx_apps')->where('server_id', $none)->count(), DB::table('appsx_jobs')->where('server_id', $none)->count()]);
     $is('the others stay', [$live, 1], [DB::table('appsx_apps')->count(), DB::table('appsx_jobs')->where('kind', 'gonetest')->count()]);
+    DB::rollBack();
+    // Every job of the schedule asks first: with nothing set up none of them runs.
+    DB::beginTransaction();
+    DB::table('appsx_jobs')->delete();
+    DB::table('appsx_apps')->delete();
+    $schedule = new Illuminate\Console\Scheduling\Schedule();
+    app(Pterodactyl\Services\Extensions\ExtensionConsoleRegistry::class)->schedule($schedule);
+    $asks = fn (): array => array_map(fn (string $name): bool => collect($schedule->events())->first(fn ($event): bool => $event->description === $name)->filtersPass(app()), ['apps:tick', 'apps:tidy']);
+    $is('nothing set up, no job runs', [false, false], $asks());
+    DB::table('appsx_apps')->insert(['server_id' => $node->id]);
+    $is('an app is there, the night tidies', true, $asks()[1]);
+    // The look after the apps asks nodes and repositories: the planner only hands it to the queue, one at a time.
+    Illuminate\Support\Facades\Bus::fake();
+    app(Illuminate\Bus\UniqueLock::class, ['cache' => app('cache.store')])->release(new Apps\Look());
+    $tick = collect($schedule->events())->first(fn ($event): bool => $event->description === 'apps:tick');
+    $tick->run(app());
+    $tick->run(app());
+    $is('handed to the queue, once', 1, Illuminate\Support\Facades\Bus::dispatched(Apps\Look::class)->count());
+    $is('one at a time, and it ends before the worker stops it', [true, true], [new Apps\Look() instanceof Illuminate\Contracts\Queue\ShouldBeUnique, (new Apps\Look())->timeout < 60]);
+    app(Illuminate\Bus\UniqueLock::class, ['cache' => app('cache.store')])->release(new Apps\Look());
     DB::rollBack();
 }
 

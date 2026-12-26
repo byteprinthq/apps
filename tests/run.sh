@@ -12,12 +12,24 @@ python=$(command -v python || command -v python3)
 [ -d tests/repos/large.git ] || bash tests/repos.sh >/dev/null || { echo "not run: the repositories"; exit 1; }
 port=$("$python" -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')
 log=tests/repos/gitserve.log
-(cd tests && exec "$python" gitserve.py repos "$port") >"$log" 2>&1 & server=$!
-git="http://host.docker.internal:$port"
+if docker exec "$box" getent hosts host.docker.internal >/dev/null 2>&1; then
+    (cd tests && exec "$python" gitserve.py repos "$port") >"$log" 2>&1 & server=$!
+    git="http://host.docker.internal:$port"
+else
+    # A Docker that does not know this computer from inside: a small server of its own on the panel's network, gone when it stops.
+    side="appsx-git-$port"
+    net=$(docker inspect -f '{{range $name, $at := .NetworkSettings.Networks}}{{$name}} {{end}}' "$box" | awk '{print $1}')
+    docker run -d --rm --name "$side" --network "$net" --memory 200m --cpu-shares 128 -w /tmp --pull=never --entrypoint sh ghcr.io/pterodactyl/yolks:nodejs_22 -c "while [ ! -f go ]; do sleep 1; done; cd g; export HOME=/tmp; git config --global safe.directory \"*\"; exec python3 gitserve.py repos $port 0.0.0.0" >/dev/null || { echo "not run: the repositories could not be served"; exit 1; }
+    tar -C tests -cf - gitserve.py repos | docker exec -i "$side" sh -c 'mkdir -p /tmp/g && tar -C /tmp/g -xf - && touch /tmp/go'
+    git="http://$side:$port"
+    server=
+    sleep 3
+fi
 clean() {
     docker exec "$box" php /tmp/appsx-seed.php remove >/dev/null 2>&1
     docker exec "$box" sh -c 'rm -rf /tmp/appsx-seed.php /tmp/appsx-panel.php /tmp/appsx-units' >/dev/null 2>&1
-    kill $server 2>/dev/null
+    [ -n "$server" ] && kill $server 2>/dev/null
+    [ -z "${side:-}" ] || docker stop -t 1 "$side" >/dev/null 2>&1
 }
 trap clean EXIT
 docker cp tests/seed.php "$box:/tmp/appsx-seed.php" >/dev/null; docker cp tests/panel.php "$box:/tmp/appsx-panel.php" >/dev/null

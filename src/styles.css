@@ -77,8 +77,8 @@
 /* Words are written as they are, also where the panel sets its labels and switches in capitals. */
 .appsx-page label, .appsx-page label *, .appsx-preview label, .appsx-preview label *, .appsx-ask label, .appsx-ask label * { text-transform: none; letter-spacing: normal; }
 /* The close sign of a dialog stands by itself, without a tile. */
-[data-ui='dialog']:has(.appsx-preview, .appsx-ask) [data-part='close'] button { min-width: 2.5rem; min-height: 2.5rem; border-color: transparent !important; background: var(--card) !important; box-shadow: none !important; color: var(--muted-foreground); }
-[data-ui='dialog']:has(.appsx-preview, .appsx-ask) [data-part='close'] button:hover { color: var(--foreground); }
+[role='dialog'][data-apps] [data-part='close'] button { min-width: 2.5rem; min-height: 2.5rem; border-color: transparent !important; background: var(--card) !important; box-shadow: none !important; color: var(--muted-foreground); }
+[role='dialog'][data-apps] [data-part='close'] button:hover { color: var(--foreground); }
 .appsx-page :is(button, summary, a):focus-visible, .appsx-preview :is(button, summary, input):focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 2px; }
 .appsx-title, .appsx-mono, .appsx-list li { overflow-wrap: anywhere; }
 .appsx-outcome { margin-block: 0.25rem; }

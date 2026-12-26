@@ -5,6 +5,7 @@ import type { Overview } from './api';
 import { useSend } from './api';
 import { Field } from './Code';
 import { useWords } from './words';
+import { mark } from './mark';
 
 export function Start({ data }: { data: Overview }) {
     const { t } = useWords();
@@ -76,7 +77,7 @@ export function Starters({ data }: { data: Overview }) {
             </ul>
             <Dialog open={!!one} onClose={() => setChosen(null)} title={chosen ? t(`starter.${chosen}`) : ''}>
                 <form
-                    className='appsx-ask appsx-stack'
+                    ref={mark} className='appsx-ask appsx-stack'
                     dir={dir}
                     onSubmit={(event) => {
                         event.preventDefault();
