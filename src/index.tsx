@@ -2,10 +2,11 @@ import './styles.css';
 import { definePterodactylExtension, http } from '@pterodactyl/sdk';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useOpen, useSaid } from './plans';
+import { named } from './named';
 
 export default definePterodactylExtension({
     setup({ screens }) {
-        screens.register('main', () => import('./Page'), {
+        screens.register('main', named(() => import('./Page')), {
             // Only for servers that run a program of the person's own.
             visible: function useAppServer({ server }) {
                 const open = useOpen('apps', server);

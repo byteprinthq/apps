@@ -20,7 +20,7 @@ final class Git
     /** @return array<string, string> branch name => commit, and "HEAD" => the name of the default branch */
     public function branches(): array
     {
-        $body = self::line("command=ls-refs\n").self::line("agent=byteprint-apps\n").'0001'
+        $body = self::line("command=ls-refs\n").self::line("agent=bloxent-apps\n").'0001'
             .self::line("symrefs\n").self::line("ref-prefix HEAD\n").self::line("ref-prefix refs/heads/\n").'0000';
         $found = [];
         foreach (self::lines($this->ask($body)) as $line) {
@@ -41,7 +41,7 @@ final class Git
     /** @return array{0: string, 1: array<string, array{type: int, data: string}>} */
     public function fetch(string $commit): array
     {
-        $body = self::line("command=fetch\n").self::line("agent=byteprint-apps\n").'0001'
+        $body = self::line("command=fetch\n").self::line("agent=bloxent-apps\n").'0001'
             .self::line("no-progress\n").self::line("ofs-delta\n").self::line("want $commit\n").self::line("deepen 1\n").self::line("done\n").'0000';
         $pack = '';
         $in = false;

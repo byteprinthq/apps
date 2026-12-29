@@ -15,7 +15,7 @@ final class Outside
     {
         [$host, $port, $address] = self::check($url);
 
-        return Http::withHeaders(['User-Agent' => 'git/2.40 (Byteprint-Apps)'])
+        return Http::withHeaders(['User-Agent' => 'git/2.40 (Bloxent-Apps)'])
             ->timeout($seconds)
             ->connectTimeout(8)
             ->withOptions([

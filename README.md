@@ -3,7 +3,7 @@
 For everybody who runs a bot, a website or another program on a panel made for games: one page, "App", with the code, the settings, the packages
 and the reason when it stops.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![A running bot: its language, start file, last deploy and the code from Git](art/page.webp)
 
@@ -65,15 +65,15 @@ The language, the start file and the command.
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/apps/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/apps/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/apps
+    blx install https://github.com/bloxent/apps
 
 The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
@@ -141,7 +141,7 @@ The install itself runs in the server's container and reaches the package regist
 
 ## Remove it
 
-    byp remove apps
+    blx remove apps
 
 No file of a server is touched. A running install is the only thing that changes a start line, and it puts it back itself; remove the extension when no install runs.
 What it kept about each server and the list of its runs stay in the panel's database, as with every extension of the panel. `DROP TABLE appsx_jobs, appsx_apps;` and `DELETE FROM migrations WHERE migration LIKE '%_create_appsx_tables';` remove them.
@@ -150,13 +150,13 @@ What it kept about each server and the list of its runs stay in the panel's data
 
     tests/run.sh <panel> [part...]
 
-The extension has to be installed on that test panel (`byteprint-live1`, `byteprint-all` ...). The script builds the two small server images, starts a Git server of
+The extension has to be installed on that test panel, whose Compose project is `<panel>`. The script builds the two small server images, starts a Git server of
 its own, makes its servers, asks every route as guest, stranger, subuser and administrator, runs real deploys through Wings and takes everything away again.
 Parts: units rights deploy hook private env packages python starters large many zrzur ssrf. A part may wait for a busy computer; run them in groups that stay under 20 minutes.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -170,3 +170,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
